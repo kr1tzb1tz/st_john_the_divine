@@ -25,24 +25,39 @@ export default function Home() {
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="St. John the Divine Orthodox Church" />
+        <meta
+          property="og:title"
+          content="St. John the Divine Orthodox Church"
+        />
         <meta
           property="og:description"
           content="St. John the Divine Greek Orthodox Church in Wheeling, WV. Join our welcoming community for Divine Liturgy, fellowship, and Orthodox Christian worship."
         />
         <meta property="og:url" content="https://stjohngochurch.org" />
-        <meta property="og:image" content="https://stjohngochurch.org/images/welcome_img.webp" />
-        <meta property="og:site_name" content="St. John the Divine Orthodox Church" />
+        <meta
+          property="og:image"
+          content="https://stjohngochurch.org/images/welcome_img.webp"
+        />
+        <meta
+          property="og:site_name"
+          content="St. John the Divine Orthodox Church"
+        />
         <meta property="og:locale" content="en_US" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="St. John the Divine Orthodox Church" />
+        <meta
+          name="twitter:title"
+          content="St. John the Divine Orthodox Church"
+        />
         <meta
           name="twitter:description"
           content="St. John the Divine Greek Orthodox Church in Wheeling, WV. Join our welcoming community for Divine Liturgy, fellowship, and Orthodox Christian worship."
         />
-        <meta name="twitter:image" content="https://stjohngochurch.org/images/welcome_img.webp" />
+        <meta
+          name="twitter:image"
+          content="https://stjohngochurch.org/images/welcome_img.webp"
+        />
 
         {/* Canonical */}
         <link rel="canonical" href="https://stjohngochurch.org" />
@@ -90,7 +105,9 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <WelcomeSection />
+      {/*
       <BakeSaleSection />
+      */}
       <ApparelSaleSection />
       <FaqSection />
       <ParishLifeSection />
