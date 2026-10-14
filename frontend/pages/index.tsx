@@ -105,9 +105,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <WelcomeSection />
-      {/*
       <BakeSaleSection />
-      */}
       <ApparelSaleSection />
       <FaqSection />
       <ParishLifeSection />
