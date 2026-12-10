@@ -3,7 +3,7 @@ import {
   Navbar,
   HeroSection,
   WelcomeSection,
-  BakeSaleSection,
+  // BakeSaleSection,
   ApparelSaleSection,
   FaqSection,
   ParishLifeSection,
@@ -105,7 +105,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <WelcomeSection />
-      <BakeSaleSection />
+      {/* <BakeSaleSection /> */}
       <ApparelSaleSection />
       <FaqSection />
       <ParishLifeSection />
