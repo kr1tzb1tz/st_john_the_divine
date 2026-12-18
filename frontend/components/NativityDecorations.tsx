@@ -202,11 +202,12 @@ export function NativityLightsStrand() {
   const swags = [0, 240, 480, 720, 960, 1200];
   const bulbs: Array<{ x: number; y: number; cls: string }> = [];
 
+  // Exact points on quadratic Bezier M0,2 Q120,38 240,2 => y(t) = 2 + 72*t*(1-t)
   swags.forEach((startX, swagIdx) => {
     const offsets = [
-      { dx: 40, dy: 14 },
-      { dx: 120, dy: 23 },
-      { dx: 200, dy: 14 },
+      { dx: 48, dy: 13.5 },
+      { dx: 120, dy: 20 },
+      { dx: 192, dy: 13.5 },
     ];
     offsets.forEach((o, i) => {
       const idx = swagIdx * 3 + i;
@@ -227,8 +228,9 @@ export function NativityLightsStrand() {
     <Box
       sx={{
         width: "100%",
-        height: { xs: 28, sm: 34 },
-        overflow: "hidden",
+        height: { xs: 44, sm: 54 },
+        overflowX: "hidden",
+        overflowY: "visible",
         pointerEvents: "none",
         lineHeight: 0,
       }}
@@ -237,10 +239,11 @@ export function NativityLightsStrand() {
       <svg
         width="100%"
         height="100%"
-        viewBox="0 0 1440 36"
+        viewBox="0 0 1440 54"
         preserveAspectRatio="xMidYMin slice"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
+        style={{ overflow: "visible" }}
       >
         <defs>
           <radialGradient id="warmBulbGlow" cx="50%" cy="50%" r="50%">
@@ -253,7 +256,7 @@ export function NativityLightsStrand() {
         {/* Draped dark evergreen wire */}
         <path
           d={swags
-            .map((x) => `M${x},2 Q${x + 120},27 ${x + 240},2`)
+            .map((x) => `M${x},2 Q${x + 120},38 ${x + 240},2`)
             .join(" ")}
           stroke="#19382a"
           strokeWidth="2"
@@ -261,19 +264,19 @@ export function NativityLightsStrand() {
           opacity="0.88"
         />
 
-        {/* Modest warm-white fairy bulbs */}
+        {/* Modest warm-white fairy bulbs attached directly to the wire */}
         {bulbs.map((b, i) => (
           <g key={i} className={b.cls}>
             <rect
               x={b.x - 2}
-              y={b.y - 3}
+              y={b.y - 1}
               width="4"
               height="4.5"
               rx="1"
               fill="#1d4231"
             />
-            <circle cx={b.x} cy={b.y + 6} r="10" fill="url(#warmBulbGlow)" />
-            <ellipse cx={b.x} cy={b.y + 5.5} rx="3" ry="4.5" fill="#fff4cf" />
+            <circle cx={b.x} cy={b.y + 8} r="11" fill="url(#warmBulbGlow)" />
+            <ellipse cx={b.x} cy={b.y + 7.5} rx="3" ry="4.5" fill="#fff4cf" />
           </g>
         ))}
       </svg>
