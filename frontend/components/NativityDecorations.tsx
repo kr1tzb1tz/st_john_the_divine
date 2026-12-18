@@ -702,22 +702,41 @@ export function EvergreenGarlandFrame({
 }
 
 /**
- * Ultra-subtle, sparse gentle snowfall confined strictly to the Hero section
+ * Gentle snowfall confined strictly to the Hero section
+ * Negative delays pre-populate flakes across the viewport immediately on load.
  */
 export function HeroSnowfall() {
   if (!NATIVITY_THEME_ENABLED) return null;
 
   const flakes = [
-    { left: "6%", size: 5, duration: "16s", delay: "0s" },
-    { left: "15%", size: 4, duration: "20s", delay: "4s" },
-    { left: "24%", size: 6, duration: "18s", delay: "2s" },
-    { left: "36%", size: 4, duration: "22s", delay: "7s" },
-    { left: "48%", size: 5, duration: "17s", delay: "1s" },
-    { left: "58%", size: 4, duration: "21s", delay: "5s" },
-    { left: "69%", size: 6, duration: "19s", delay: "3s" },
-    { left: "78%", size: 4, duration: "23s", delay: "8s" },
-    { left: "87%", size: 5, duration: "16s", delay: "2.5s" },
-    { left: "94%", size: 4, duration: "19s", delay: "6s" },
+    { left: "3%", size: 5, duration: "14s", delay: "-2s" },
+    { left: "7%", size: 4, duration: "19s", delay: "-11s" },
+    { left: "11%", size: 6.5, duration: "15s", delay: "-5s" },
+    { left: "15%", size: 4.5, duration: "21s", delay: "-14s" },
+    { left: "19%", size: 5.5, duration: "13s", delay: "-1s" },
+    { left: "23%", size: 7, duration: "17s", delay: "-9s" },
+    { left: "27%", size: 4, duration: "20s", delay: "-16s" },
+    { left: "31%", size: 6, duration: "14s", delay: "-6s" },
+    { left: "35%", size: 4.5, duration: "18s", delay: "-3s" },
+    { left: "39%", size: 5.5, duration: "16s", delay: "-12s" },
+    { left: "43%", size: 7, duration: "13s", delay: "-8s" },
+    { left: "47%", size: 4, duration: "22s", delay: "-15s" },
+    { left: "51%", size: 5.5, duration: "15s", delay: "-4s" },
+    { left: "55%", size: 6.5, duration: "17s", delay: "-10s" },
+    { left: "59%", size: 4.5, duration: "19s", delay: "-1s" },
+    { left: "63%", size: 5, duration: "14s", delay: "-13s" },
+    { left: "67%", size: 7, duration: "16s", delay: "-7s" },
+    { left: "71%", size: 4, duration: "20s", delay: "-2s" },
+    { left: "75%", size: 6, duration: "15s", delay: "-11s" },
+    { left: "79%", size: 4.5, duration: "18s", delay: "-5s" },
+    { left: "83%", size: 5.5, duration: "13s", delay: "-9s" },
+    { left: "87%", size: 6.5, duration: "17s", delay: "-14s" },
+    { left: "91%", size: 4.5, duration: "21s", delay: "-3s" },
+    { left: "95%", size: 5.5, duration: "15s", delay: "-8s" },
+    { left: "13%", size: 3.5, duration: "23s", delay: "-18s" },
+    { left: "33%", size: 3.5, duration: "22s", delay: "-7s" },
+    { left: "61%", size: 3.5, duration: "24s", delay: "-16s" },
+    { left: "85%", size: 3.5, duration: "21s", delay: "-12s" },
   ];
 
   return (
