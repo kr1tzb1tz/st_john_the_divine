@@ -309,7 +309,7 @@ function Calendar(props: CalendarProps) {
             width: "100%",
             fontSize: "1em",
             backgroundColor: theme.palette.primary.main,
-            padding: NATIVITY_THEME_ENABLED ? "24px" : "1.5%",
+            padding: NATIVITY_THEME_ENABLED && !isMobile ? "24px" : "1.5%",
             color: "#fff",
           }}
         />
