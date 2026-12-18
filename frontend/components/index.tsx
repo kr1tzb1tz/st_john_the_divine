@@ -15,6 +15,15 @@ import CalendarSection from "./Calendar";
 import WhoWeAreSection, { WWAItem } from "./WhoWeAre";
 import SampleSermonSection from "./SampleSermon";
 import Footer from "./Footer";
+import {
+  NATIVITY_THEME_ENABLED,
+  BethlehemStar,
+  NativityWreath,
+  NativityLightsStrand,
+  EvergreenGarlandDivider,
+  EvergreenGarlandFrame,
+  HeroSnowfall,
+} from "./NativityDecorations";
 
 export {
   Carousel,
@@ -31,6 +40,13 @@ export {
   WhoWeAreSection,
   SampleSermonSection,
   Footer,
+  NATIVITY_THEME_ENABLED,
+  BethlehemStar,
+  NativityWreath,
+  NativityLightsStrand,
+  EvergreenGarlandDivider,
+  EvergreenGarlandFrame,
+  HeroSnowfall,
 };
 
 export type { UpcomingEvent, FAQ, PLItem, WWAItem };

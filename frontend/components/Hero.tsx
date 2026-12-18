@@ -3,12 +3,18 @@ import {
   useMediaQuery,
   Container,
   Box,
+  Button,
   Typography,
   Theme,
   SxProps,
   styled,
   keyframes,
 } from "@mui/material";
+import {
+  HeroSnowfall,
+  NATIVITY_THEME_ENABLED,
+  NativityWreath,
+} from "@/components/NativityDecorations";
 
 const HeroLayoutRoot = styled("section")(({ theme }) => ({
   color: theme.palette.common.white,
@@ -82,14 +88,76 @@ export default function HeroSection() {
         backgroundColor: "#000",
       }}
     >
+      <HeroSnowfall />
       <img src={backgroundImage} style={{ display: "none" }} />
       <img
         style={{
           width: isMobile ? "90%" : "60%",
+          position: "relative",
+          zIndex: 1,
         }}
         src={cursiveImage}
         alt="St. John the Divine SVG"
       />
+      {NATIVITY_THEME_ENABLED && (
+        <Box
+          sx={{
+            mt: 2.5,
+            textAlign: "center",
+            position: "relative",
+            zIndex: 1,
+          }}
+        >
+          <Typography
+            variant={isMobile ? "h5" : "h4"}
+            component="p"
+            sx={{
+              color: "#f6df98",
+              letterSpacing: "0.08em",
+              textShadow: "0 2px 12px rgba(0, 0, 0, 0.75)",
+            }}
+          >
+            Christ is Born! Glorify Him!
+          </Typography>
+          <Typography
+            variant="subtitle1"
+            component="p"
+            sx={{
+              color: "rgba(255, 248, 228, 0.85)",
+              fontFamily: "Georgia, serif",
+              fontStyle: "italic",
+              fontSize: isMobile ? "0.9rem" : "1.05rem",
+              letterSpacing: "0.04em",
+              textShadow: "0 1px 8px rgba(0, 0, 0, 0.7)",
+              mt: 0.25,
+            }}
+          >
+            Χριστὸς Γεννᾶται! Δοξάσατε!
+          </Typography>
+          <Button
+            href="#calendar"
+            variant="contained"
+            startIcon={<NativityWreath size={isMobile ? 30 : 36} />}
+            sx={{
+              mt: 3,
+              px: isMobile ? 2.5 : 3.5,
+              py: 1,
+              backgroundColor: "rgba(110, 20, 25, 0.88)",
+              border: "1.5px solid #b0903d",
+              color: "#fff",
+              fontSize: isMobile ? "1.05rem" : "1.25rem",
+              letterSpacing: "0.05em",
+              boxShadow: "0 6px 20px rgba(0, 0, 0, 0.45)",
+              "&:hover": {
+                backgroundColor: "#8a1b21",
+                borderColor: "#f6df98",
+              },
+            }}
+          >
+            View Nativity Schedule
+          </Button>
+        </Box>
+      )}
     </HeroLayout>
   );
 }

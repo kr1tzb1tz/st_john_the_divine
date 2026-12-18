@@ -19,6 +19,10 @@ import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import AutoStoriesIcon from "@mui/icons-material/AutoStories";
 import { Parallax } from "react-parallax";
 import dayjs from "dayjs";
+import {
+  EvergreenGarlandFrame,
+  NATIVITY_THEME_ENABLED,
+} from "@/components/NativityDecorations";
 
 // Configuration
 const CALENDAR_CONFIG = {
@@ -269,45 +273,47 @@ function Calendar(props: CalendarProps) {
 
   return (
     <>
-      <BigCalendar
-        events={props.events}
-        localizer={localizer}
-        startAccessor="start"
-        endAccessor="end"
-        components={{ toolbar: CalendarToolbar }}
-        onSelectEvent={handleSelectEvent}
-        eventPropGetter={() => ({
-          style: {
-            backgroundColor: theme.palette.secondary.main,
-            cursor: "pointer",
-            fontSize: "0.75em",
-            padding: "2px 4px",
-          },
-        })}
-        dayPropGetter={(date) => {
-          const today = new Date();
-          if (
-            date.getDate() === today.getDate() &&
-            date.getMonth() === today.getMonth()
-          ) {
-            return {
-              style: {
-                // @ts-ignore
-                backgroundColor: theme.palette.primary.hover,
-              },
-            };
-          }
-          return {};
-        }}
-        style={{
-          height: isMobile ? 500 : isTablet ? 650 : 800,
-          width: "100%",
-          fontSize: "1em",
-          backgroundColor: theme.palette.primary.main,
-          padding: "1.5%",
-          color: "#fff",
-        }}
-      />
+      <EvergreenGarlandFrame>
+        <BigCalendar
+          events={props.events}
+          localizer={localizer}
+          startAccessor="start"
+          endAccessor="end"
+          components={{ toolbar: CalendarToolbar }}
+          onSelectEvent={handleSelectEvent}
+          eventPropGetter={() => ({
+            style: {
+              backgroundColor: theme.palette.secondary.main,
+              cursor: "pointer",
+              fontSize: "0.75em",
+              padding: "2px 4px",
+            },
+          })}
+          dayPropGetter={(date) => {
+            const today = new Date();
+            if (
+              date.getDate() === today.getDate() &&
+              date.getMonth() === today.getMonth()
+            ) {
+              return {
+                style: {
+                  // @ts-ignore
+                  backgroundColor: theme.palette.primary.hover,
+                },
+              };
+            }
+            return {};
+          }}
+          style={{
+            height: isMobile ? 500 : isTablet ? 650 : 800,
+            width: "100%",
+            fontSize: "1em",
+            backgroundColor: theme.palette.primary.main,
+            padding: NATIVITY_THEME_ENABLED ? "24px" : "1.5%",
+            color: "#fff",
+          }}
+        />
+      </EvergreenGarlandFrame>
       <Modal
         open={open}
         onClose={handleModalClose}

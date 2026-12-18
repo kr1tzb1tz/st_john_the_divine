@@ -9,6 +9,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Carousel } from "@/components";
+import { currentTheme } from "@/theme";
 
 //
 // Parish Life Item
@@ -122,7 +123,7 @@ export default function ParishLifeSection() {
         <Carousel
           items={PARISH_LIFE_ITEMS}
           desktopImageSide="right"
-          mobileNavBtnColor="rgba(42, 68, 106, .2)"
+          mobileNavBtnColor={currentTheme.mobileNavBtnColor}
           backgroundColor={theme.palette.primary.main}
           titleColor="secondary"
         />

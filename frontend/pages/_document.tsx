@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from "next/document";
+import { currentTheme } from "@/theme";
 
 export default function Document() {
   return (
@@ -11,8 +12,8 @@ export default function Document() {
         <link rel="manifest" href="/site.webmanifest" />
 
         {/* Theme */}
-        <meta name="theme-color" content="#2a446a" />
-        <meta name="msapplication-TileColor" content="#2a446a" />
+        <meta name="theme-color" content={currentTheme.primaryMain} />
+        <meta name="msapplication-TileColor" content={currentTheme.primaryMain} />
 
         {/* Character & Viewport */}
         <meta charSet="utf-8" />

@@ -135,6 +135,12 @@ Content is hardcoded in components. To modify:
 - Add images to `frontend/public/images/` (use webp format)
 - For seasonal sales, uncomment nav items in `Navbar.tsx`
 
+## Seasonal Themes
+
+Themes are centrally managed in `frontend/theme.ts`:
+- Change `DEFAULT_ACTIVE_THEME` between `"default"` and `"nativity"` (or add new liturgical themes to `THEMES` in `frontend/theme.ts`).
+- You can also override the theme at build time in Cloudflare Pages via the `NEXT_PUBLIC_SITE_THEME` environment variable (e.g. `default` or `nativity`).
+
 ## Scripts
 
 - `node frontend/scripts/convert_to_webp.js <path>` - Convert images to webp format

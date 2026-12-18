@@ -1,0 +1,96 @@
+// Orthodox Nativity Season Theme Styles
+// Modest warm-white candlelight shimmer, star radiance, and subtle hero snowfall.
+
+$nativity-pine-dark: #163024;
+$nativity-pine: #1f4434;
+$nativity-crimson-dark: #7a1820;
+$nativity-crimson: #9e2028;
+$nativity-gold-light: #f6df98;
+$nativity-candle: #fff3cc;
+
+@keyframes nativityTwinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 3px rgba(247, 217, 132, 0.55));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(255, 241, 194, 0.95));
+  }
+}
+
+@keyframes nativityStarPulse {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(232, 201, 122, 0.55));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 16px rgba(255, 240, 184, 0.9));
+  }
+}
+
+@keyframes nativitySnowFall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(24px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+.nativity-bulb {
+  animation: nativityTwinkle 4.2s ease-in-out infinite;
+}
+
+.nativity-bulb-alt {
+  animation: nativityTwinkle 5.4s ease-in-out infinite;
+  animation-delay: 1.8s;
+}
+
+.nativity-bulb-slow {
+  animation: nativityTwinkle 6.2s ease-in-out infinite;
+  animation-delay: 3.1s;
+}
+
+.nativity-star-glow {
+  animation: nativityStarPulse 5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.nativity-snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 240, 0.9) 0%,
+    rgba(255, 252, 240, 0) 70%
+  );
+  pointer-events: none;
+  animation-name: nativitySnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nativity-bulb,
+  .nativity-bulb-alt,
+  .nativity-bulb-slow,
+  .nativity-star-glow,
+  .nativity-snowflake {
+    animation: none !important;
+  }
+}

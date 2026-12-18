@@ -11,6 +11,7 @@ import {
   WhoWeAreSection,
   SampleSermonSection,
   Footer,
+  EvergreenGarlandDivider,
 } from "@/components";
 
 export default function Home() {
@@ -104,14 +105,21 @@ export default function Home() {
       </Head>
       <Navbar />
       <HeroSection />
+      <EvergreenGarlandDivider />
       <WelcomeSection />
+      <EvergreenGarlandDivider />
       {/* <BakeSaleSection /> */}
       <ApparelSaleSection />
       <FaqSection />
+      <EvergreenGarlandDivider />
       <ParishLifeSection />
+      <EvergreenGarlandDivider />
       <CalendarSection />
+      <EvergreenGarlandDivider />
       <WhoWeAreSection />
+      <EvergreenGarlandDivider />
       <SampleSermonSection />
+      <EvergreenGarlandDivider />
       <Footer />
     </>
   );

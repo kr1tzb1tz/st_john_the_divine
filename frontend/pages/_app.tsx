@@ -9,12 +9,8 @@ import "react-big-calendar/lib/css/react-big-calendar.css";
 import "@/styles/calendar.scss";
 import "@/styles/global.scss";
 import "@/styles/fonts.scss";
-
-// Need to get these from the colors.scss file
-const primaryMain = "#2a446a";
-const primaryHover = "#385b8f";
-const secondaryMain = "#b0903d";
-const secondaryHover = "#9e7e1b";
+import "@/styles/nativity.scss";
+import { currentTheme } from "@/theme";
 
 export default function MyApp({
   Component,
@@ -25,14 +21,14 @@ export default function MyApp({
   const theme = createTheme({
     palette: {
       primary: {
-        main: primaryMain,
+        main: currentTheme.primaryMain,
         // @ts-ignore
-        hover: primaryHover,
+        hover: currentTheme.primaryHover,
       },
       secondary: {
-        main: secondaryMain,
+        main: currentTheme.secondaryMain,
         // @ts-ignore
-        hover: secondaryHover,
+        hover: currentTheme.secondaryHover,
       },
     },
     typography: {

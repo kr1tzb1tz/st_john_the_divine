@@ -17,7 +17,8 @@ import {
   Button,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import { ConnectModal } from "@/components";
+import { ConnectModal, NativityLightsStrand, NATIVITY_THEME_ENABLED } from "@/components";
+import { currentTheme } from "@/theme";
 
 interface NavItem {
   title: string;
@@ -103,7 +104,10 @@ export default function Navbar() {
     <nav>
       <AppBar
         position="fixed"
-        style={{ backgroundColor: "rgba(42,68,106,.5)" }}
+        style={{
+          backgroundColor: currentTheme.navbarBg,
+          borderBottom: currentTheme.navbarBorderBottom,
+        }}
       >
         <Toolbar>
           <IconButton
@@ -168,6 +172,19 @@ export default function Navbar() {
             )}
           </Box>
         </Toolbar>
+        {NATIVITY_THEME_ENABLED && (
+          <Box
+            sx={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: "100%",
+              pointerEvents: "none",
+            }}
+          >
+            <NativityLightsStrand />
+          </Box>
+        )}
       </AppBar>
       <Box component="nav">
         <Drawer

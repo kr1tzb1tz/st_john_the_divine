@@ -6,6 +6,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import LocalPhoneIcon from "@mui/icons-material/LocalPhone";
 import EmailIcon from "@mui/icons-material/Email";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
+import { NATIVITY_THEME_ENABLED } from "@/components/NativityDecorations";
 
 const FOOTER_DATA = {
   address: "2215 Chapline St. Wheeling, WV, 26003",
@@ -107,6 +108,18 @@ function Name() {
       style={{ paddingTop: isMobile ? "40px" : "0px" }}
     >
       {`St. John the Divine Orthodox Church ${new Date().getFullYear()}`}
+      {NATIVITY_THEME_ENABLED && (
+        <Box
+          sx={{
+            mt: 0.75,
+            fontSize: "1rem",
+            color: "#f6df98",
+            letterSpacing: "0.06em",
+          }}
+        >
+          Christ is Born! Glorify Him!
+        </Box>
+      )}
     </Box>
   );
 }
