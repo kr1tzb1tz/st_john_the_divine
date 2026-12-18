@@ -15,6 +15,7 @@ import {
   NATIVITY_THEME_ENABLED,
   NativityWreath,
 } from "@/components/NativityDecorations";
+import { currentTheme } from "@/theme";
 
 const HeroLayoutRoot = styled("section")(({ theme }) => ({
   color: theme.palette.common.white,
@@ -77,7 +78,7 @@ export default function HeroSection() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const backgroundImage = "/images/hero_bg.webp";
+  const backgroundImage = currentTheme.heroImage;
   const cursiveImage = "/images/hero_svg.svg";
 
   return (

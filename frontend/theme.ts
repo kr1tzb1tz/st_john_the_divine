@@ -9,6 +9,7 @@ export interface SiteThemeConfig {
   navbarBg: string;
   navbarBorderBottom?: string;
   mobileNavBtnColor: string;
+  heroImage: string;
   isNativity: boolean;
 }
 
@@ -28,6 +29,7 @@ export const THEMES: Record<SiteThemeName, SiteThemeConfig> = {
     secondaryHover: "#9e7e1b",
     navbarBg: "rgba(42, 68, 106, 0.5)",
     mobileNavBtnColor: "rgba(42, 68, 106, 0.2)",
+    heroImage: "/images/hero_bg.webp",
     isNativity: false,
   },
   nativity: {
@@ -39,6 +41,7 @@ export const THEMES: Record<SiteThemeName, SiteThemeConfig> = {
     navbarBg: "rgba(110, 20, 25, 0.78)",
     navbarBorderBottom: "1px solid rgba(176, 144, 61, 0.55)",
     mobileNavBtnColor: "rgba(110, 20, 25, 0.2)",
+    heroImage: "/images/hero_bg_nativity.webp",
     isNativity: true,
   },
 };
