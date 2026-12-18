@@ -20,7 +20,12 @@ export default function Document() {
 
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googleapis.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
       </Head>
       <body>
         <Main />

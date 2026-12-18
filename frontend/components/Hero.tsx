@@ -122,12 +122,14 @@ export default function HeroSection() {
           <Typography
             variant="subtitle1"
             component="p"
+            lang="el"
             sx={{
-              color: "rgba(255, 248, 228, 0.85)",
-              fontFamily: "Georgia, serif",
-              fontStyle: "italic",
-              fontSize: isMobile ? "0.9rem" : "1.05rem",
-              letterSpacing: "0.04em",
+              color: "rgba(255, 248, 228, 0.88)",
+              fontFamily:
+                '"Noto Serif", "Times New Roman", "Palatino Linotype", serif',
+              fontStyle: "normal",
+              fontSize: isMobile ? "0.95rem" : "1.1rem",
+              letterSpacing: "0.02em",
               textShadow: "0 1px 8px rgba(0, 0, 0, 0.7)",
               mt: 0.25,
             }}
