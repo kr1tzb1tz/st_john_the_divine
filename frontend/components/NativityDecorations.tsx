@@ -586,12 +586,16 @@ function StraightGarlandStrip({
  */
 export function EvergreenGarlandFrame({
   children,
+  showOnMobile = false,
 }: {
   children: React.ReactNode;
+  showOnMobile?: boolean;
 }) {
   if (!NATIVITY_THEME_ENABLED) {
     return <>{children}</>;
   }
+
+  const displayRule = showOnMobile ? "block" : { xs: "none", sm: "block" };
 
   const cornerPos = [
     { top: -22, left: -22 },
@@ -604,10 +608,10 @@ export function EvergreenGarlandFrame({
     <Box sx={{ position: "relative", width: "100%" }}>
       {children}
 
-      {/* Top garland edge (hidden on mobile) */}
+      {/* Top garland edge */}
       <Box
         sx={{
-          display: { xs: "none", sm: "block" },
+          display: displayRule,
           position: "absolute",
           top: -15,
           left: -6,
@@ -622,10 +626,10 @@ export function EvergreenGarlandFrame({
         <StraightGarlandStrip orientation="horizontal" />
       </Box>
 
-      {/* Bottom garland edge (hidden on mobile) */}
+      {/* Bottom garland edge */}
       <Box
         sx={{
-          display: { xs: "none", sm: "block" },
+          display: displayRule,
           position: "absolute",
           bottom: -15,
           left: -6,
@@ -640,10 +644,10 @@ export function EvergreenGarlandFrame({
         <StraightGarlandStrip orientation="horizontal" />
       </Box>
 
-      {/* Left garland edge (hidden on mobile) */}
+      {/* Left garland edge */}
       <Box
         sx={{
-          display: { xs: "none", sm: "block" },
+          display: displayRule,
           position: "absolute",
           top: -6,
           bottom: -6,
@@ -658,10 +662,10 @@ export function EvergreenGarlandFrame({
         <StraightGarlandStrip orientation="vertical" />
       </Box>
 
-      {/* Right garland edge (hidden on mobile) */}
+      {/* Right garland edge */}
       <Box
         sx={{
-          display: { xs: "none", sm: "block" },
+          display: displayRule,
           position: "absolute",
           top: -6,
           bottom: -6,
@@ -676,12 +680,12 @@ export function EvergreenGarlandFrame({
         <StraightGarlandStrip orientation="vertical" />
       </Box>
 
-      {/* 4 Corner Crimson Poinsettias (hidden on mobile) */}
+      {/* 4 Corner Crimson Poinsettias */}
       {cornerPos.map((pos, idx) => (
         <Box
           key={idx}
           sx={{
-            display: { xs: "none", sm: "block" },
+            display: displayRule,
             position: "absolute",
             ...pos,
             width: 46,

@@ -1,16 +1,21 @@
+import { useState } from "react";
 import {
   useTheme,
   useMediaQuery,
   Container,
   Box,
   Button,
+  IconButton,
+  Modal,
   Typography,
   Theme,
   SxProps,
   styled,
   keyframes,
 } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import {
+  EvergreenGarlandFrame,
   HeroSnowfall,
   NATIVITY_THEME_ENABLED,
   NativityWreath,
@@ -77,6 +82,7 @@ function HeroLayout(
 export default function HeroSection() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const [scheduleOpen, setScheduleOpen] = useState(false);
 
   const backgroundImage = currentTheme.heroImage;
   const cursiveImage = "/images/hero_svg.svg";
@@ -138,7 +144,7 @@ export default function HeroSection() {
             Χριστὸς Γεννᾶται! Δοξάσατε!
           </Typography>
           <Button
-            href="#calendar"
+            onClick={() => setScheduleOpen(true)}
             variant="contained"
             startIcon={<NativityWreath size={isMobile ? 30 : 36} />}
             sx={{
@@ -159,6 +165,66 @@ export default function HeroSection() {
           >
             View Nativity Schedule
           </Button>
+          <Modal
+            open={scheduleOpen}
+            onClose={() => setScheduleOpen(false)}
+            aria-label="The Feast of the Nativity Service Schedule"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              p: 3,
+            }}
+          >
+            <Box
+              sx={{
+                position: "relative",
+                width: "min(86vw, 480px, calc(84vh * 895 / 1120))",
+                outline: "none",
+              }}
+            >
+              <EvergreenGarlandFrame showOnMobile>
+                <Box
+                  sx={{
+                    position: "relative",
+                    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.65)",
+                    borderRadius: "4px",
+                    overflow: "hidden",
+                    backgroundColor: "#0e2f12",
+                  }}
+                >
+                  <IconButton
+                    onClick={() => setScheduleOpen(false)}
+                    aria-label="Close schedule"
+                    size="small"
+                    sx={{
+                      position: "absolute",
+                      top: 14,
+                      right: 14,
+                      zIndex: 10,
+                      color: "#fff",
+                      backgroundColor: "rgba(0, 0, 0, 0.45)",
+                      border: "1px solid rgba(246, 223, 152, 0.55)",
+                      "&:hover": {
+                        backgroundColor: "rgba(110, 20, 25, 0.9)",
+                      },
+                    }}
+                  >
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
+                  <img
+                    src="/images/nativity_schedule.webp"
+                    alt="The Feast of the Nativity Service Schedule — Dec 24 Royal Hours 9:00 AM & Vesperal Divine Liturgy 4:30 PM; Dec 25 Festal Orthros 9:00 AM & Divine Liturgy 10:00 AM"
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      height: "auto",
+                    }}
+                  />
+                </Box>
+              </EvergreenGarlandFrame>
+            </Box>
+          </Modal>
         </Box>
       )}
     </HeroLayout>
